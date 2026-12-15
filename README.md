@@ -1,5 +1,5 @@
 # Tiny SMS games
-HTML data URI games that fit within a single SMS message (160 characters). Made solely for the purpose of exploring code golf in a YouTube video.
+HTML data URI games that fit within a single SMS message (160 characters) and respect the basic character set of the [GSM 03.38](https://en.wikipedia.org/wiki/GSM_03.38) encoding. Made solely for the purpose of exploring code golf in a YouTube video.
 
 ## Usage
 To play one of the games, copy the contents of its `.html` file into your browser's address bar. The files are not meant to be opened directly.
