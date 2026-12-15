@@ -1,5 +1,5 @@
 # Tiny SMS games
-HTML data URI games that fit within a single SMS message (160 characters) and respect the basic character set of the [GSM 03.38](https://en.wikipedia.org/wiki/GSM_03.38) encoding. Made solely for the purpose of exploring code golf in a YouTube video.
+HTML data URI games that fit within a single SMS message (160 characters) and respect the basic character set of the [GSM 03.38](https://en.wikipedia.org/wiki/GSM_03.38) encoding. Made solely for the purpose of exploring code golf in a [YouTube video](https://www.youtube.com/watch?v=hFJ90Q2gpfw).
 
 ## Usage
 To play one of the games, copy the contents of its `.html` file into your browser's address bar. The files are not meant to be opened directly.
@@ -37,7 +37,7 @@ I can get to 19 pretty consistently. 20 is much harder, and 21 is the highest sc
 
 ### `dino.html` - 160 characters (15+145)
 I wrote this last, specifically because I wanted the video to have an interesting hook, and I thought the other two games were too abstract.
-I'm not going to re-explain the code here, please see the video if you want the details.
+I'm not going to re-explain the code here, please see [the video](https://www.youtube.com/watch?v=hFJ90Q2gpfw) if you want the details.
 
 There is only one major difference between the code in the video and the code here. Instead of looping the cactus to a fixed position on the right, we loop it to `X=W-Y`.
 This makes it at least a little more dynamic - the height of your jump when you pass the cactus affects where it spawns. `W` is also changed from `300` to `500` to account for this.
