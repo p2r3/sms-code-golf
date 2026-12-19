@@ -48,3 +48,18 @@ It might seem like `src=?` can be shortened to just `src`. However, for some rea
 I'm not accepting PRs/issues here, but if you have an idea on how to shrink this further (without affecting gameplay), let me know on Discord. I'm curious.
 
 `data:text/html,<h1 onclick=Y=Y?Y:150><img onerror="X=W=500;Y=setInterval(_=>(p.style.margin=X+Y<30?Y=-1:(Y&&--Y)+' '+(X=--X?X:W-Y),height=W-Y))"src=?>&<p id=p>Y`
+
+- **UPDATE 18/12/2026:**
+  @themackabu on Discord proposed this variant (15+138):
+
+  `data:text/html,<body onkeydown=Y=Y?Y:66><img border=9 onerror="Y=setInterval(_=>Y+C.width<1?Y=-1:(--C.width,vspace=Y&&--Y),6)"src=?><b><canvas id=C></b>Y`
+
+  After a few more ideas from me, we brought it down to this (15+120):
+
+  `data:text/html,<p onclick=Y=Y?Y:66><img border=9 onerror="Y=setInterval(_=>Y+--C.width<1?C=Y=-1:vspace=Y&&--Y,6)"src=?><q><canvas id=C>`
+
+  The core idea is to use the dead `<img>` element itself as the "player" by drawing a `border` around it. To position the sprites vertically, the image's `vspace` property is used. To position them horizontally, an empty `<canvas>` element is resized.
+
+  Using a canvas also avoids having to teleport the cactus manually or define a constant for the width of the playfield - we take advantage of the fact that when a canvas' width is set to an invalid value (such as -1), it gets reset to 300. This has it naturally looping from 0 to 300 when decremented.
+
+  The `<canvas>` element is also wrapped in a small no-op container. If we didn't wrap the canvas and instead just put a letter after it like in the original version, that letter would be consumed as the "alt text" for the canvas and wouldn't get rendered. Wrapping the opening `<canvas>` tag in any other element forces the parser to close the canvas, and is cheaper than spelling out the closing `</canvas>` tag. In the 135-character version, the `<q>` element is used instead to wrap the canvas in quote characters. Since that's a modifier applied to the canvas itself, it doesn't require that the canvas be closed.
